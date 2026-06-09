@@ -96,7 +96,7 @@ async def predict(file: UploadFile = File(...)):
     image_bytes = await file.read()
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     tensor = (
-        transform(image).unsqueeze[0].to(device)
+        transform(image).unsqueeze(0).to(device)
     )  # Add batch dimension: [1, 3, 224, 224]
 
     t_preprocess = time.perf_counter()
@@ -109,18 +109,20 @@ async def predict(file: UploadFile = File(...)):
     t_inference = time.perf_counter()
 
     # Extract top5 predictions
-    top5_prob, top5_idx = torch.topk(probabilities)
+    top5_prob, top5_idx = torch.topk(probabilities, 5)
 
     predictions = []
 
     for idx, prob in zip(top5_idx, top5_prob):
-        prediction = {"class_id": int(idx), "probability": float(prob)}
+        prediction = {
+            "class_id": idx.item(),
+            "probability": prob.item()
+        }
 
         predictions.append(prediction)
 
     # Timing Breakdown
-    # we return timing as part of response so benchmark script can log it
-    # it adds latency but its fine now
+    #The timing code adds tiny overhead, but it is useful for benchmarking.
 
     timing = {
         "preprocess_ms": round((t_preprocess - t0) * 1000, 2),
