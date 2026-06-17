@@ -14,7 +14,7 @@ import requests
 from pathlib import Path
 from datetime import datetime
 
-SERVER_URL = "http://localhost:8000"
+SERVER_URL = "http://127.0.0.1:8000"
 RESULTS_DIR = Path(__file__).parent.parent / "results" / "week01"
 
 
@@ -56,6 +56,12 @@ def run_benchmark(n_requests: int, image_bytes: bytes) -> list[dict]:
     print(f"\nRunning {n_requests} sequential requests")
     print("-" * 50)
 
+    print("Warming up server...")
+    requests.post(f"{SERVER_URL}/predict",
+              files={"file": ("warmup.png", image_bytes, "image/png")},
+              timeout=30)
+    print("Warmup complete.\n")
+
     for i in range(n_requests):
         t_start = time.perf_counter()
 
@@ -66,6 +72,7 @@ def run_benchmark(n_requests: int, image_bytes: bytes) -> list[dict]:
         )
 
         t_end = time.perf_counter()
+
         wall_latency_ms = (t_end - t_start) * 1000  # Wall latency - includes network
 
         if response.status_code == 200:
