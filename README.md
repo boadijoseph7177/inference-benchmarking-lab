@@ -16,7 +16,8 @@ Built to understand — firsthand — the tradeoffs that papers like vLLM, Orca,
 ## Week-by-week progress
 
 - [x] Week 1: Baseline ResNet-50 server, sequential latency benchmark
-- [ ] Week 3–4: Fixed and dynamic batching
+- [x] Week 2: Concurrent load benchmark + fixed-batch server, batch/concurrency sweep ([findings](results/week02/FINDINGS.md))
+- [ ] Week 3–4: Dynamic batching, fix event-loop blocking during inference
 - [ ] Week 5–6: GPU profiling (PyTorch Profiler + Nsight)
 - [ ] Week 7–8: BERT / small LLM serving
 - [ ] Week 9–10: vLLM / Triton integration

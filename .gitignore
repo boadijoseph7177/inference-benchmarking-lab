@@ -13,9 +13,6 @@ __pycache__/
 # VS Code settings, optional
 .vscode/
 
-# Results CSVs
-results/**/*.csv
-
 # PyTorch/model cache
 .cache/
 
